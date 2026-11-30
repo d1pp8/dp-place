@@ -1,12 +1,13 @@
-import jwt
-import uuid
 import asyncio
-from datetime import datetime, timedelta, timezone
-from pwdlib import PasswordHash
+import uuid
+from datetime import UTC, datetime, timedelta
+
+import jwt
 from passlib.context import CryptContext
+from pwdlib import PasswordHash
 
 from src.core.config import settings
-from src.core.exceptions import TokenExpired, InvalidToken
+from src.core.exceptions import InvalidToken, TokenExpired
 
 password_hash = PasswordHash.recommended()
 pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
@@ -58,7 +59,7 @@ class Security:
     @staticmethod
     def _create_token(data: dict, expires_delta: timedelta, token_type: str) -> str:
         to_encode = data.copy()
-        expire = datetime.now(timezone.utc) + expires_delta
+        expire = datetime.now(UTC) + expires_delta
         to_encode.update({"exp": expire, "type": token_type})
         return jwt.encode(
             to_encode, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM

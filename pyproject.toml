@@ -28,3 +28,6 @@ dev = [
     "pytest-asyncio>=1.4.1",
     "ruff>=0.17.2",
 ]
+
+[tool.ruff.lint.per-file-ignores]
+"src/admin/views.py" = ["RUF012"]

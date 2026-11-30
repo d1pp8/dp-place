@@ -1,9 +1,10 @@
 import uuid
-from decimal import Decimal
-from sqlalchemy import String, Numeric, Boolean, ForeignKey, Text
+
+from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.core.models import BaseModel
+
 
 class Category(BaseModel):
     __tablename__ = "categories"

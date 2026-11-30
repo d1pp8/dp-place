@@ -1,5 +1,5 @@
+
 import pytest
-from datetime import timedelta
 
 REFRESH_URL = "/api/v1/auth/refresh"
 LOGOUT_URL = "/api/v1/auth/logout"
@@ -22,7 +22,6 @@ async def test_refresh_tokens(async_client, auth_tokens):
 
 @pytest.mark.asyncio
 async def test_logout_revokes_access_token(authenticated_client, auth_tokens):
-    access_token = authenticated_client.headers["Authorization"].split(" ")[1]
     refresh_token = auth_tokens["refresh_token"]
 
     me = await authenticated_client.get(ME_URL)

@@ -1,6 +1,6 @@
-from fastapi import HTTPException, Request, status
+from fastapi import Depends, HTTPException, Request, status
+
 from src.core.redis import RedisDep
-from fastapi import Depends
 
 
 def rate_limit(name: str, limit: int, window_seconds: int):

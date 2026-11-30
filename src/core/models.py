@@ -1,9 +1,11 @@
 import uuid as u
 from datetime import datetime
-from sqlalchemy import DateTime, Boolean, func, UUID
+
+from sqlalchemy import UUID, Boolean, DateTime, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from src.core.database import Base
+
 
 class UUIDMixin:
     uuid: Mapped[u.UUID] = mapped_column(UUID(as_uuid=True),primary_key=True,default=u.uuid4)

@@ -1,22 +1,24 @@
 import uuid
+
 from redis.asyncio import Redis
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.auth.repository import UserRepository
-from src.auth.schemas import UserIn, TokenResponse
 from src.auth.models import User
+from src.auth.repository import UserRepository
+from src.auth.schemas import TokenResponse, UserIn
 from src.core.config import settings
-from src.core.security import Security
 from src.core.exceptions import (
     EmailAlreadyExists,
-    InvalidCredentials,
     InactiveUser,
+    InvalidCredentials,
     InvalidToken,
     InvalidTokenType,
+    TokenExpired,
     TokenReuseDetected,
-    UserNotFoundOrInactive
+    UserNotFoundOrInactive,
 )
+from src.core.security import Security
 
 
 class AuthService:
@@ -112,7 +114,7 @@ class AuthService:
                     user_uuid = payload.get("sub")
                     jti = payload.get("jti")
                     await redis.delete(f"refresh_token:{user_uuid}:{jti}")
-            except Exception:
+            except (TokenExpired, InvalidToken):
                 pass
         return {"detail": "Successfully logged out"}
 

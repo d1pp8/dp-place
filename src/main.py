@@ -1,17 +1,18 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqladmin import Admin
 from sqlalchemy import text
-from contextlib import asynccontextmanager
 
 from src.admin.auth import AdminAuth
 from src.admin.views import UserAdmin
+from src.auth.router import router as user_router
 from src.core.config import settings
 from src.core.database import SessionDep, engine
-from src.core.redis import RedisDep, redis_client
 from src.core.exceptions import AppError
+from src.core.redis import RedisDep, redis_client
 
-from src.auth.router import router as user_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

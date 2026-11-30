@@ -1,13 +1,12 @@
+from typing import Annotated, Any
+
 from fastapi import APIRouter, Depends, status
 from fastapi.security import OAuth2PasswordRequestForm
-from typing import Any, Annotated
 
-from src.core.redis import RedisDep
-from src.auth.schemas import UserIn, UserOut, TokenResponse, RefreshTokenRequest
 from src.auth.dependencies import AuthServiceDep, CurrentUserDep, TokenDep
-
-from src.core.rate_limit import register_rate_limit, login_rate_limit
-
+from src.auth.schemas import RefreshTokenRequest, TokenResponse, UserIn, UserOut
+from src.core.rate_limit import login_rate_limit, register_rate_limit
+from src.core.redis import RedisDep
 
 router = APIRouter(prefix="/api/v1/auth", tags=["Auth"])
 

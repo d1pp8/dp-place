@@ -1,17 +1,16 @@
-from typing import AsyncGenerator
-import sys
 import asyncio
+import sys
+from collections.abc import AsyncGenerator
 
-import pytest
 import pytest_asyncio
-from httpx import AsyncClient, ASGITransport
-from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
+from httpx import ASGITransport, AsyncClient
 from redis.asyncio import Redis
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from src.main import app
+from src.core.config import settings
 from src.core.database import Base, get_async_session
 from src.core.redis import get_redis
-from src.core.config import settings
+from src.main import app
 
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
@@ -24,7 +23,7 @@ assert settings.REDIS_TEST_DB != 0
 test_engine = create_async_engine(settings.TEST_DATABASE)
 test_session_maker = async_sessionmaker(test_engine, class_=AsyncSession, expire_on_commit=False)
 
-async def override_get_async_session() -> AsyncGenerator[AsyncSession, None]:
+async def override_get_async_session() -> AsyncGenerator[AsyncSession]:
     async with test_session_maker() as session:
         yield session
 
@@ -53,7 +52,7 @@ async def prepare_database():
 
 
 @pytest_asyncio.fixture()
-async def async_client() -> AsyncGenerator[AsyncClient, None]:
+async def async_client() -> AsyncGenerator[AsyncClient]:
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         yield client
 
@@ -81,6 +80,6 @@ async def authenticated_client(async_client: AsyncClient, auth_tokens) -> AsyncC
     return async_client
 
 @pytest_asyncio.fixture
-async def db_session() -> AsyncGenerator[AsyncSession, None]:
+async def db_session() -> AsyncGenerator[AsyncSession]:
     async with test_session_maker() as session:
         yield session

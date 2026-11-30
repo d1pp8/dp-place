@@ -1,14 +1,15 @@
 import uuid
 from typing import Annotated
+
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 
-from src.core.security import Security
-from src.core.database import SessionDep
-from src.core.redis import RedisDep
 from src.auth.models import User, UserRole
 from src.auth.repository import UserRepository
 from src.auth.service import AuthService
+from src.core.database import SessionDep
+from src.core.redis import RedisDep
+from src.core.security import Security
 
 
 def get_user_repository(session: SessionDep) -> UserRepository:

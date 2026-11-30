@@ -1,11 +1,13 @@
 import uuid
-from sqladmin.authentication import AuthenticationBackend
+
 from fastapi import Request
+from sqladmin.authentication import AuthenticationBackend
 
 from src.auth.models import UserRole
 from src.auth.repository import UserRepository
 from src.core.database import async_session_maker
 from src.core.security import Security
+
 
 class AdminAuth(AuthenticationBackend):
     async def login(self, request: Request) -> bool:
