@@ -27,6 +27,7 @@ The auth module is complete and covered by tests; the marketplace part (`product
 - **Domain exceptions** (`EmailAlreadyExists`, `TokenReuseDetected`, …) mapped to HTTP responses by one global handler
 - **Base model mixins** — UUID primary keys, `created_at` / `updated_at`, soft delete
 
+
 ## Refresh-token rotation
 
 ```mermaid
