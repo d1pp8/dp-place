@@ -1,5 +1,5 @@
 # DP-Place — Auth Service (FastAPI)
-
+[![Tests](https://github.com/d1pp8/dp-place/actions/workflows/tests.yml/badge.svg)](https://github.com/d1pp8/dp-place/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.13-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-async-009688)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791)
